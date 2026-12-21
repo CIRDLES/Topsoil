@@ -24,7 +24,7 @@ mainClassName = 'org.cirdles.topsoil.app.Topsoil'
 
 //processResources {
 //    from('src/main/resources') {
-//        include '**/*.properties'
+//        include 
 //        filter(ReplaceTokens, tokens: [version: getVersionName()])
 //    }
 //}
