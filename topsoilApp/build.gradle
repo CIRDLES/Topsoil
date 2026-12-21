@@ -52,7 +52,7 @@ task jarWithDependencies(type: Jar) {
             'Built-JDK': System.getProperty('java.version'),
             'Main-Class': mainClass
     )
-    baseName = 'topsoil-' + getVersionName().split('-')[0]
+  //  baseName = 'topsoil-' + getVersionName().split('-')[0]
     from { configurations.compile.collect { it.isDirectory() ? it : zipTree(it) } } 
     with jar
 }
