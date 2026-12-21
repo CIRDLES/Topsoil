@@ -4,4 +4,3 @@ jdk:
 before_install:
   - sdk install java 8.0.432.fx-zulu
   - sdk use java 8.0.432.fx-zulu
-  

@@ -21,12 +21,12 @@ def getVersionName = { ->
   //  git.describe().call()
 }
 
-processResources {
-    from('src/main/resources') {
-        include '**/*.properties'
-        filter(ReplaceTokens, tokens: [version: getVersionName()])
-    }
-}
+//processResources {
+//    from('src/main/resources') {
+//        include '**/*.properties'
+//        filter(ReplaceTokens, tokens: [version: getVersionName()])
+//    }
+//}
 
 
 
