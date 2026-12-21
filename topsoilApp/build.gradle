@@ -18,17 +18,17 @@ mainClassName = 'org.cirdles.topsoil.app.Topsoil'
     def repo = new FileRepository("$rootDir/.git")
     def git = new Git(repo)
 
-    git.describe().call()
-}*/
 
-/*processResources {
-    from('src/main/resources') {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+  //  git.describe().call()
+}
 
-        include
-        filter(ReplaceTokens, tokens: [version: getVersionName()])
-    }
-}*/
+//processResources {
+//    from('src/main/resources') {
+//        include 
+//        filter(ReplaceTokens, tokens: [version: getVersionName()])
+//    }
+//}
+
 
 
 
@@ -55,7 +55,7 @@ task jarWithDependencies(type: Jar) {
             'Built-JDK': System.getProperty('java.version'),
             'Main-Class': mainClass
     )
-    baseName = 'topsoil-' + getVersionName().split('-')[0]
+  //  baseName = 'topsoil-' + getVersionName().split('-')[0]
     from { configurations.compile.collect { it.isDirectory() ? it : zipTree(it) } } 
     with jar
 }
