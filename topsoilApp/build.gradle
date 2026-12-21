@@ -14,9 +14,10 @@ mainClassName = 'org.cirdles.topsoil.app.Topsoil'
 
 //def mainClass = 'org.cirdles.topsoil.app.Topsoil'
 
-def getVersionName = { ->
+/*def getVersionName = { ->
     def repo = new FileRepository("$rootDir/.git")
     def git = new Git(repo)
+
 
   //  git.describe().call()
 }
@@ -27,6 +28,7 @@ def getVersionName = { ->
 //        filter(ReplaceTokens, tokens: [version: getVersionName()])
 //    }
 //}
+
 
 
 
@@ -45,6 +47,7 @@ def getVersionName = { ->
 //    debug = true
 //}
 
+/*
 task jarWithDependencies(type: Jar) {
     manifest.attributes(
             'Implementation-Title': 'Topsoil',
@@ -56,17 +59,18 @@ task jarWithDependencies(type: Jar) {
     from { configurations.compile.collect { it.isDirectory() ? it : zipTree(it) } } 
     with jar
 }
+*/
 
 dependencies {
-    compile project(':topsoilCore')
+    implementation project(':topsoilCore')
 
  //   compileOnly 'com.google.code.findbugs:jsr305:3.0.0'
-    compile 'org.controlsfx:controlsfx:8.40.14'
-    compile 'com.google.inject:guice:4.0'
+    implementation 'org.controlsfx:controlsfx:8.40.14'
+    implementation 'com.google.inject:guice:4.0'
 
-    compile 'org.springframework:spring-jdbc:4.2.0.RELEASE'
+    implementation 'org.springframework:spring-jdbc:4.2.0.RELEASE'
 
-    testCompile "org.testfx:testfx-core:4.0.15-alpha"
-    testCompile "org.testfx:openjfx-monocle:8u76-b04"
-    testCompile "org.testfx:testfx-junit:4.0.15-alpha"
+    testImplementation "org.testfx:testfx-core:4.0.15-alpha"
+    testImplementation "org.testfx:openjfx-monocle:8u76-b04"
+    testImplementation "org.testfx:testfx-junit:4.0.15-alpha"
 }
