@@ -4,6 +4,7 @@ import com.sun.javafx.stage.StageHelper;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 import javafx.stage.WindowEvent;
 import org.cirdles.topsoil.app.data.TopsoilProject;
 
@@ -80,7 +81,11 @@ public final class ProjectManager {
         ProjectManager.setProjectPath(null);
 
         // Close all stages except for the primary stage
-        Stage[] stages = StageHelper.getStages().toArray(new Stage[]{});
+       //Stage[] stages = StageHelper.getStages().toArray(new Stage[]{});
+        Stage[] stages = Window.getWindows().stream()
+                .filter(Stage.class::isInstance)
+                .map(Stage.class::cast)
+                .toArray(Stage[]::new);
         for (Stage stage : stages) {
             if (stage != Topsoil.getPrimaryStage()) {
                 // Fires an event so attached event handlers will still run

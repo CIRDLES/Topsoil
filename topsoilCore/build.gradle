@@ -7,15 +7,17 @@ apply plugin: 'java-library'
 
 dependencies {
     //compile 'com.github.CIRDLES:McLeanRegression:-SNAPSHOT'
-    implementation 'com.github.cirdles.McLeanRegression:api:a7aa3dab34'
+    api 'com.github.cirdles.McLeanRegression:api:a7aa3dab34'
     implementation 'com.github.cirdles.McLeanRegression:core:a7aa3dab34'
-    
-    compile "org.apache.commons:commons-math3:3.6.1"
-    compile group: 'org.apache.xmlgraphics', name: 'batik-all', version: '1.11', ext: 'jar'
-    compile group: 'org.apache.xmlgraphics', name: 'fop', version: '2.1'
-    compile group: 'org.apache.pdfbox', name: 'fontbox', version: '2.0.0'
+
+    implementation "org.apache.commons:commons-math3:3.6.1"
+    implementation group: 'org.apache.xmlgraphics', name: 'batik-all', version: '1.11', ext: 'jar'
+    implementation group: 'org.apache.xmlgraphics', name: 'fop', version: '2.1'
+    implementation group: 'org.apache.pdfbox', name: 'fontbox', version: '2.0.0'
 
     // https://mvnrepository.com/artifact/org.json/json
-    compile group: 'org.json', name: 'json', version: '20180813'
+  //  implementation group: 'org.json', name: 'json', version: '20180813'
+    // Source: https://mvnrepository.com/artifact/org.json/json
+    api("org.json:json:20261213")
 
 }

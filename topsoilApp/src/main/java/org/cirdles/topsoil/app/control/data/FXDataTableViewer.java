@@ -1,6 +1,6 @@
 package org.cirdles.topsoil.app.control.data;
 
-import com.sun.javafx.scene.control.skin.TreeTableViewSkin;
+import javafx.scene.control.skin.TableViewSkinBase;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -10,6 +10,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.CheckBoxTreeTableCell;
 import javafx.scene.control.cell.TextFieldTreeTableCell;
+import javafx.scene.control.skin.TreeTableViewSkin;
 import javafx.scene.layout.Region;
 import javafx.scene.text.TextAlignment;
 import javafx.util.StringConverter;
@@ -237,7 +238,8 @@ public class FXDataTableViewer extends SingleChildRegion<TreeTableView<FXDataRow
     }
 
     private void refreshCells() {
-        ((CustomTreeTableViewSkin) treeTableView.getSkin()).refreshCells();
+       // ((CustomTreeTableViewSkin) treeTableView.getSkin()).refreshCells();
+        treeTableView.refresh();
     }
 
     private class CustomTreeTableViewSkin extends TreeTableViewSkin<FXDataRow> {
@@ -247,7 +249,9 @@ public class FXDataTableViewer extends SingleChildRegion<TreeTableView<FXDataRow
         }
 
         public void refreshCells() {
-            super.flow.recreateCells();
+           // super.flow.recreateCells();
+         //   getVirtualFlow().recreateCells();
+
         }
 
     }

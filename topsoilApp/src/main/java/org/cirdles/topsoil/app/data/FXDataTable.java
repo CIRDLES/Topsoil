@@ -27,7 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class FXDataTable implements DataTable {
+public class FXDataTable implements org.cirdles.topsoil.data.DataTable {
 
     private StringProperty title = new SimpleStringProperty();
     public final StringProperty titleProperty() {

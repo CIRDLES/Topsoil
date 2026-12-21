@@ -16,6 +16,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Accordion;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.cirdles.topsoil.IsotopeSystem;
 import org.cirdles.topsoil.Lambda;
@@ -37,6 +38,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 import static org.cirdles.topsoil.app.control.plot.panel.OptionChangeEvent.OPTION_CHANGED;
 import static org.cirdles.topsoil.app.control.plot.panel.StyleImportEvent.STYLE_IMPORT;
@@ -150,10 +152,15 @@ public class PlotOptionsPanel extends Accordion {
 				map.put(entry.getKey().getTitle(), (Serializable) entry.getValue());
 			}
 			try {
+				List<Stage> stages = Window.getWindows().stream()
+						.filter(Stage.class::isInstance)
+						.map(Stage.class::cast)
+						.collect(Collectors.toList()); // Or .toList() in Java 16+
+
 				String fileName;
 				FileChooser chooser = FileChoosers.saveTopsoilPlotPreferenceFile();
 				chooser.setInitialDirectory(RecentFiles.findMRUPlotStyleFolder().toFile());
-				File file = chooser.showSaveDialog((Window) StageHelper.getStages().get(1));
+				File file = chooser.showSaveDialog((Window)stages.get(1));
 				if (file != null) {
 					Path path = Paths.get(file.toURI());
 					RecentFiles.addPlotStylePath(path);

@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.cirdles.topsoil.app.Topsoil;
 import org.cirdles.topsoil.app.control.FXMLUtils;
@@ -21,7 +22,9 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static org.cirdles.topsoil.app.control.plot.panel.PlotOptionsPanel.fireEventOnChanged;
 
@@ -76,12 +79,17 @@ public class ExportPreferencesController extends AnchorPane {
     // Import Prefs button
     @FXML
     private void readPrefs(ActionEvent event) {
+        List<Stage> stages = Window.getWindows().stream()
+                .filter(Stage.class::isInstance)
+                .map(Stage.class::cast)
+                .collect(Collectors.toList()); // Or .toList() in Java 16+
+
         String fileName;
         // PLEASE NOTE (Window) StageHelper.getStages().get(1) is not a rigorous solution and assumes that there is only one plot window open
         // TODO: make it so that the FileChooser specifically blocks the associated Plot window
         FileChooser chooser = FileChoosers.topsoilPlotPreferenceFileChooser();
         chooser.setInitialDirectory(RecentFiles.findMRUPlotStyleFolder().toFile());
-        File file = chooser.showOpenDialog((Window) StageHelper.getStages().get(1));
+        File file = chooser.showOpenDialog((Window) stages.get(1));
         if (file != null) {
             Path path = Paths.get(file.toURI());
             RecentFiles.addPlotStylePath(path);

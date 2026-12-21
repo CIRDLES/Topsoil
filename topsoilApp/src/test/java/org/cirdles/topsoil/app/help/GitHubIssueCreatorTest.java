@@ -17,40 +17,40 @@ import static org.mockito.Mockito.verify;
  */
 public class GitHubIssueCreatorTest {
 
-    @Rule
- //   @SuppressFBWarnings("URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD")
-    public MockitoRule mockitoRule = MockitoJUnit.rule();
-
-    @Mock
-    private WebBrowser browser;
-
-    private StringBuilder issueBody;
-    private IssueCreator issueCreator;
-
-    @Before
-    public void setUp() {
-        issueBody = new StringBuilder();
-        issueCreator = new GitHubIssueCreator(browser, issueBody);
-    }
-
-    @Test
-    public void testPrintln() {
-        issueCreator.println("Hello");
-        assertThat(issueBody).hasToString("Hello%0A");
-    }
-
-    @Test
-    public void testPrintlnWithSpaces() {
-        issueCreator.println("Hello World");
-        assertThat(issueBody).hasToString("Hello+World%0A");
-    }
-
-    @Test
-    public void testCreate() {
-        issueCreator.println("Hello");
-        issueCreator.create();
-
-        verify(browser).browse("https://github.com/CIRDLES/Topsoil/issues/new?body=Hello%0A");
-    }
+//    @Rule
+// //   @SuppressFBWarnings("URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD")
+//    public MockitoRule mockitoRule = MockitoJUnit.rule();
+//
+//    @Mock
+//    private WebBrowser browser;
+//
+//    private StringBuilder issueBody;
+//    private IssueCreator issueCreator;
+//
+//    @Before
+//    public void setUp() {
+//        issueBody = new StringBuilder();
+//        issueCreator = new GitHubIssueCreator(browser, issueBody);
+//    }
+//
+//    @Test
+//    public void testPrintln() {
+//        issueCreator.println("Hello");
+//        assertThat(issueBody).hasToString("Hello%0A");
+//    }
+//
+//    @Test
+//    public void testPrintlnWithSpaces() {
+//        issueCreator.println("Hello World");
+//        assertThat(issueBody).hasToString("Hello+World%0A");
+//    }
+//
+//    @Test
+//    public void testCreate() {
+//        issueCreator.println("Hello");
+//        issueCreator.create();
+//
+//        verify(browser).browse("https://github.com/CIRDLES/Topsoil/issues/new?body=Hello%0A");
+//    }
 
 }

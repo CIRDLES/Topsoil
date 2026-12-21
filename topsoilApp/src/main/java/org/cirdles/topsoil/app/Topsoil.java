@@ -29,6 +29,7 @@ import java.net.MalformedURLException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 
 /**
  * The main class of the Topsoil application.
@@ -175,7 +176,12 @@ public class Topsoil extends Application {
      * Exits the application without saving.
      */
     private static void shutdown() {
-        List<Stage> stages = StageHelper.getStages();
+       /// List<Stage> stages = StageHelper.getStages();
+        List<Stage> stages = Window.getWindows().stream()
+                .filter(Stage.class::isInstance)
+                .map(Stage.class::cast)
+                .collect(Collectors.toList()); // Or .toList() in Java 16+
+
         for (int index = stages.size() - 1; index > 0; index--) {
             stages.get(index).close();
         }
